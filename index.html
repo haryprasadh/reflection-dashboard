@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="header-left">
+      <div class="header-title">REFLECTION</div>
+      <div class="header-sub">LIVE · BREATHE · REMEMBER</div>
+    </div>
+    <div class="header-right">
+      <div class="header-time mono" id="headerTime">--:--:--</div>
+      <div class="header-date" id="headerDate">--</div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-label">THE UNIVERSE HAS EXISTED FOR</div>
+    <div class="universe-timer mono" id="universeTimer">--</div>
+    <div class="hero-sub">In all of this time — you have ~<span id="lifeExpDisplay">--</span> years. Use them.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">YOUR PEOPLE</div>
+    <div class="family-grid" id="familyGrid"></div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">TODAY'S REFLECTION</div>
+    <div class="daily-grid">
+      <div class="daily-card" id="factCard">
+        <div class="card-image-wrap" id="factImageWrap">
+          <img id="factImage" alt="" loading="lazy">
+          <div class="card-badge">Daily Question</div>
+        </div>
+        <div class="card-body">
+          <p class="card-quote" id="factText"></p>
+          <div class="card-meta" id="factMeta"></div>
+        </div>
+      </div>
+      <div class="daily-card" id="actionCard">
+        <div class="card-image-wrap" id="actionImageWrap">
+          <img id="actionImage" alt="" loading="lazy">
+          <div class="card-badge action-badge" id="actionBadge"></div>
+        </div>
+        <div class="card-body">
+          <div class="card-title" id="actionTitle"></div>
+          <p class="card-desc" id="actionDesc"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-label">PERSPECTIVE</div>
+    <div class="charts-grid">
+      <div class="chart-card">
+        <div class="chart-title">Your Life Progress</div>
+        <div class="chart-wrap"><canvas id="chartLife"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Family Ages</div>
+        <div class="chart-wrap"><canvas id="chartAges"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Time Remaining (yrs)</div>
+        <div class="chart-wrap"><canvas id="chartRemaining"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    Every second counts. Make yours mean something.
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

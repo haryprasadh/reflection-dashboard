@@ -22,7 +22,7 @@ async function fetchLifeExpectancy() {
         return value;
       }
     }
-  } catch (_) {}
+  } catch (_) { }
 
   try {
     const url = `https://api.worldbank.org/v2/country/${iso2}/indicator/SP.DYN.LE00.IN?format=json&mrv=1`;
@@ -48,12 +48,12 @@ async function fetchLifeExpectancy() {
 function updateUniverseTimer() {
   const now = new Date();
   const yrs = (13_787_000_000 + (now.getFullYear() - 2024)).toLocaleString();
-  const mo  = String(now.getMonth()).padStart(2, '0');
-  const d   = String(now.getDate() - 1).padStart(2, '0');
-  const h   = String(now.getHours()).padStart(2, '0');
-  const m   = String(now.getMinutes()).padStart(2, '0');
-  const s   = String(now.getSeconds()).padStart(2, '0');
-  const ms  = String(now.getMilliseconds()).padStart(3, '0');
+  const mo = String(now.getMonth()).padStart(2, '0');
+  const d = String(now.getDate() - 1).padStart(2, '0');
+  const h = String(now.getHours()).padStart(2, '0');
+  const m = String(now.getMinutes()).padStart(2, '0');
+  const s = String(now.getSeconds()).padStart(2, '0');
+  const ms = String(now.getMilliseconds()).padStart(3, '0');
   document.getElementById('universeTimer').innerHTML =
     `<span class="t-val">${yrs}</span><span class="t-unit">yrs</span>` +
     `<span class="t-val">${mo}</span><span class="t-unit">mo</span>` +
@@ -65,12 +65,12 @@ function updateUniverseTimer() {
 }
 
 // ── Header Time ────────────────────────────────────────────────
-const DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const MONTHS_LONG = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
 function updateHeaderTime() {
   const now = new Date();
-  const timeStr = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2,'0')).join(':');
+  const timeStr = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
   const dateStr = `${DAYS[now.getDay()]}, ${now.getDate()} ${MONTHS_LONG[now.getMonth()]} ${now.getFullYear()}`;
   document.getElementById('headerTime').textContent = timeStr;
   document.getElementById('headerDate').textContent = dateStr;
@@ -84,8 +84,8 @@ function getAge(birthdate) {
   let y = now.getFullYear() - b.getFullYear();
   let mo = now.getMonth() - b.getMonth();
   let d = now.getDate() - b.getDate();
-  if (d < 0)  { mo--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
-  if (mo < 0) { y--;  mo += 12; }
+  if (d < 0) { mo--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+  if (mo < 0) { y--; mo += 12; }
   return { y, mo, d, h: now.getHours(), m: now.getMinutes(), s: now.getSeconds() };
 }
 
@@ -99,8 +99,8 @@ function getNextBirthday(birthdate) {
   return {
     d: Math.floor(diff / 86400000),
     h: Math.floor((diff % 86400000) / 3600000),
-    m: Math.floor((diff % 3600000)  / 60000),
-    s: Math.floor((diff % 60000)    / 1000),
+    m: Math.floor((diff % 3600000) / 60000),
+    s: Math.floor((diff % 60000) / 1000),
   };
 }
 
@@ -151,13 +151,13 @@ function buildFamilyCards() {
 function updateFamilyTimers() {
   CONFIG.family.forEach((member, i) => {
     if (isNaN(new Date(member.birthdate))) return;
-    const age  = getAge(member.birthdate);
+    const age = getAge(member.birthdate);
     const bday = getNextBirthday(member.birthdate);
     if (!age || !bday) return;
-    const ageEl  = document.getElementById(`fc-age-${i}`);
+    const ageEl = document.getElementById(`fc-age-${i}`);
     const liveEl = document.getElementById(`fc-live-${i}`);
     const bdayEl = document.getElementById(`fc-bday-${i}`);
-    if (ageEl)  ageEl.textContent  = age.y;
+    if (ageEl) ageEl.textContent = age.y;
     if (liveEl) liveEl.textContent = `${age.y}y ${age.mo}m ${age.d}d · ${pad(age.h)}:${pad(age.m)}:${pad(age.s)}`;
     if (bdayEl) bdayEl.textContent = `${bday.d}d ${pad(bday.h)}h ${pad(bday.m)}m ${pad(bday.s)}s`;
   });
@@ -170,7 +170,7 @@ function getDayOfYear() {
   return Math.floor((now - start) / 86400000);
 }
 
-const BADGE_CLASS = { health:'badge-health', family:'badge-family', money:'badge-money', career:'badge-career', courage:'badge-courage', cleanup:'badge-cleanup' };
+const BADGE_CLASS = { health: 'badge-health', family: 'badge-family', money: 'badge-money', career: 'badge-career', courage: 'badge-courage', cleanup: 'badge-cleanup' };
 
 function setText(id, value) {
   const el = document.getElementById(id);
@@ -178,8 +178,8 @@ function setText(id, value) {
 }
 
 function renderDailyContent() {
-  const day    = getDayOfYear();
-  const fact   = FACTS[day % FACTS.length];
+  const day = getDayOfYear();
+  const fact = FACTS[day % FACTS.length];
   const action = ACTIONS[day % ACTIONS.length];
 
   const factImg = document.getElementById('factImage');
@@ -196,33 +196,42 @@ function renderDailyContent() {
     actionImg.onerror = () => { actionImg.style.display = 'none'; document.getElementById('actionImageWrap').style.background = 'linear-gradient(135deg,#0c1a0e,#0c0a08)'; };
   }
   setText('actionTitle', action.title);
-  setText('actionDesc',  action.desc);
+  setText('actionDesc', action.desc);
 
   const badge = document.getElementById('actionBadge');
   if (badge) {
     badge.textContent = action.category;
-    badge.className   = `card-badge action-badge ${BADGE_CLASS[action.category] || 'badge-cleanup'}`;
+    badge.className = `card-badge action-badge ${BADGE_CLASS[action.category] || 'badge-cleanup'}`;
   }
 }
 
 // ── Charts ─────────────────────────────────────────────────────
 function initCharts() {
-  const GRID  = 'rgba(255,255,255,0.04)';
+  const GRID = 'rgba(255,255,255,0.04)';
   const TICKS = { color: '#78716c', font: { size: 9 } };
   const validMembers = CONFIG.family.filter(m => !isNaN(new Date(m.birthdate)));
-  const names     = validMembers.map(m => m.name);
-  const ages      = validMembers.map(m => getAge(m.birthdate)?.y ?? 0);
+  const names = validMembers.map(m => m.name);
+  const ages = validMembers.map(m => getAge(m.birthdate)?.y ?? 0);
   const remaining = validMembers.map(m => {
     const pct = getLifePct(m.birthdate, LIFE_EXPECTANCY);
     return Math.max(0, Math.round(LIFE_EXPECTANCY - (pct / 100) * LIFE_EXPECTANCY));
   });
-  const self    = CONFIG.family.find(m => m.role === 'self');
+  const self = CONFIG.family.find(m => m.role === 'self');
   const selfPct = self ? getLifePct(self.birthdate, LIFE_EXPECTANCY) : 0;
 
   new Chart(document.getElementById('chartLife'), {
     type: 'doughnut',
     data: { datasets: [{ data: [selfPct, 100 - selfPct], backgroundColor: ['rgba(245,158,11,0.85)', 'rgba(255,255,255,0.05)'], borderWidth: 0 }] },
-    options: { cutout: '72%', animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.dataIndex === 0 ? ` ${selfPct.toFixed(1)}% lived` : ` ${(100-selfPct).toFixed(1)}% remaining` } } } },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '72%', animation: false, plugins: {
+        legend: { display: false }, tooltip: {
+          callbacks: {
+            label: ctx => ctx.da
+              + taIndex === 0 ? ` ${selfPct.toFixed(1)}% lived` : ` ${(100 - selfPct).toFixed(1)}% remaining`
+          }
+        }
+      }
+    },
   });
 
   new Chart(document.getElementById('chartAges'), {
